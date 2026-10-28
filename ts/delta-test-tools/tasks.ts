@@ -226,7 +226,7 @@ export const taskExecutor = (lionWebClient: LionWebClient, semanticLogItems: ISe
 
             case "MoveAndReplaceAnnotationInSameParent": {
                 const oldIndex = thePartition().annotations.length - 1
-                thePartition().moveAndReplaceAnnotationOffsetBased(oldIndex, -oldIndex)
+                thePartition().moveAndReplaceAnnotation(oldIndex, -oldIndex)
                 return waitForReceivedMessages(1)
             }
 
@@ -298,13 +298,13 @@ export const taskExecutor = (lionWebClient: LionWebClient, semanticLogItems: ISe
 
             case "MoveChildInSameContainmentInSameParent_Forward": {
                 const indexLastChild = linkTestConcept().containment_0_n.length - 1
-                linkTestConcept().moveContainment_0_nOffsetBased(0, indexLastChild)   // -> index ^1
+                linkTestConcept().moveContainment_0_n(0, indexLastChild)   // -> index ^1
                 return waitForReceivedMessages(1)
             }
 
             case "MoveChildInSameContainmentInSameParent_Backward": {
                 const indexLastChild = linkTestConcept().containment_0_n.length - 1
-                linkTestConcept().moveContainment_0_nOffsetBased(indexLastChild, -indexLastChild)   // -> index 0
+                linkTestConcept().moveContainment_0_n(indexLastChild, -indexLastChild)   // -> index 0
                 return waitForReceivedMessages(1)
             }
 
@@ -328,13 +328,13 @@ export const taskExecutor = (lionWebClient: LionWebClient, semanticLogItems: ISe
 
             case "MoveAndReplaceChildInSameContainmentInSameParent_Forward": {
                 const indexLastChild = linkTestConcept().containment_0_n.length - 1
-                linkTestConcept().moveAndReplaceContainment_0_nOffsetBased(0, indexLastChild)
+                linkTestConcept().moveAndReplaceContainment_0_n(0, indexLastChild)
                 return waitForReceivedMessages(1)
             }
 
             case "MoveAndReplaceChildInSameContainmentInSameParent_Backward": {
                 const oldIndex = linkTestConcept().containment_0_n.length - 1
-                linkTestConcept().moveAndReplaceContainment_0_nOffsetBased(oldIndex, -oldIndex)
+                linkTestConcept().moveAndReplaceContainment_0_n(oldIndex, -oldIndex)
                 return waitForReceivedMessages(1)
             }
 
