@@ -77,7 +77,7 @@ JSON file with path "delta/event/ErrorEvent.delta.json" contains a valid message
 ## Installation requirements
 
 * [Node.js](https://nodejs.org/en/download) (including NPM), currently (at least) version 24.y.z — for running Node.js scripts such as `ts/scripts/validate-all-jsons.ts`.
-* Java 11 for the [`lionweb-jvm` repo](repos/lionweb-jvm).
+* Java 11 or later (the build uses Java 21) — for the JVM delta protocol client in [`jvm/delta-test-client`](jvm/delta-test-client), which the C# tests build (using the Gradle wrapper) and run.
 
 
 ## Test language

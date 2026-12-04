@@ -41,6 +41,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # (for the JVM client, which is built and started by the C# tests)
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
       - name: Build all C# projects
         run: dotnet build --configuration Release ./cs/LionWeb.Integration.WebSocket.Tests/
 

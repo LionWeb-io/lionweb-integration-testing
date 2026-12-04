@@ -11,6 +11,10 @@
         <_Parameter2>$(LW_TS_VERSION)</_Parameter2>
       </AssemblyAttribute>
       <AssemblyAttribute Include="LionWeb.Integration.WebSocket.Tests.AssemblyConfigurationAttribute">
+        <_Parameter1>LionWebJvmVersion</_Parameter1>
+        <_Parameter2>$(LW_JVM_VERSION)</_Parameter2>
+      </AssemblyAttribute>
+      <AssemblyAttribute Include="LionWeb.Integration.WebSocket.Tests.AssemblyConfigurationAttribute">
         <_Parameter1>Configuration</_Parameter1>
         <_Parameter2>$(Configuration)</_Parameter2>
       </AssemblyAttribute>

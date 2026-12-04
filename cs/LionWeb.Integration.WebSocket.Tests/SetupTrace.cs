@@ -51,6 +51,19 @@ public class SetupTrace
         Assert.That(process.WaitForExit(SetupTimeout * 900), Is.True, process.ToString);
     }
 
+    private const int JvmSetupTimeout = 600;    // [s] (includes downloading Gradle and the dependencies)
+
+    [OneTimeSetUp]
+    [Timeout(JvmSetupTimeout * 1000)]
+    public void SetUpJvmClient()
+    {
+        var process = JvmClientProcessesExtensions.BuildJvmClient();
+        Assert.That(process.Start(), Is.True, process.ToString);
+        // wait for 90% of total timeout on setup:
+        Assert.That(process.WaitForExit(JvmSetupTimeout * 900), Is.True, process.ToString);
+        Assert.That(process.ExitCode, Is.EqualTo(0), "building the JVM client failed");
+    }
+
     [OneTimeTearDown]
     public void EndTest()
     {

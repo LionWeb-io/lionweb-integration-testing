@@ -9,6 +9,8 @@ SPDX-License-Identifier: Apache-2.0
     <LionWebCSharpVersion>0.7.0-alpha.1</LionWebCSharpVersion>
     <!-- Can be overwritten by environment variable LW_TS_VERSION -->
     <LW_TS_VERSION Condition="'$(LW_TS_VERSION)' == ''">0.10.2</LW_TS_VERSION>
+    <!-- Can be overwritten by environment variable LW_JVM_VERSION -->
+    <LW_JVM_VERSION Condition="'$(LW_JVM_VERSION)' == ''">1.6.2</LW_JVM_VERSION>
     <UseLionWebPackages>true</UseLionWebPackages>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)'=='DEBUG'">

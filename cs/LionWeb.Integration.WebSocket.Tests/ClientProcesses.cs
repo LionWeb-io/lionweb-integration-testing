@@ -24,7 +24,8 @@ namespace LionWeb.Integration.WebSocket.Tests;
 public enum ClientProcesses
 {
     CSharp,
-    Ts
+    Ts,
+    Jvm
 }
 
 public static class ClientProcessesExtensions
@@ -34,6 +35,7 @@ public static class ClientProcessesExtensions
     {
         ClientProcesses.CSharp => CSharpClientProcessesExtensions.CSharpClient(name, port, tasks, out readyTrigger, out errorTrigger),
         ClientProcesses.Ts => TsClientProcessesExtensions.TsClient(name, port, tasks, out readyTrigger, out errorTrigger),
+        ClientProcesses.Jvm => JvmClientProcessesExtensions.JvmClient(name, port, tasks, out readyTrigger, out errorTrigger),
         _ => throw new ArgumentOutOfRangeException(nameof(process), process, null)
     };
 }

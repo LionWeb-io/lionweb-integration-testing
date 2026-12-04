@@ -141,6 +141,11 @@ The script outputs `stdout` into a file `logs/test-<configuration ID>.log`.
   * `specified`: the version specified by [the `package.json` file](../ts/package.json) (as it currently is) is used;
   * otherwise, that version of the published LionWeb TypeScript NPM packages is used (_package_ scenario).
 
+`Jvm`:: <a href="https://github.com/LionWeb-io/lionweb-jvm">lionweb-jvm</a>.
+  Implementation in [`jvm/delta-test-client`](../jvm/delta-test-client) in this Git repository, which is built by the tests (see `SetupTrace`).
+  The value of `LW_JVM_VERSION` (configured in `Directory.Packages.props`, and overridable with an environment variable of the same name) determines what version of the LionWeb JVM artifacts is used.
+  That's either a version published on Maven Central (_package_ scenario), or a version published to the local Maven repository (_local directories_ scenario) — see [its README](../jvm/delta-test-client/README.md).
+
 ## How to generate the sources for the language implementations
 
 In the `LionWeb.Integration.Build` project, run

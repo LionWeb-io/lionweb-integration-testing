@@ -31,6 +31,15 @@ public class AssemblyConfigurationTests
     }
 
     [Test]
+    public void LionWebJvmVersion()
+    {
+        var lionWebJvmVersion = JvmClientProcessesExtensions.LionWebJvmVersion;
+        Console.WriteLine($"LionWeb JVM artifacts version: {lionWebJvmVersion}");
+
+        Assert.That(lionWebJvmVersion, Is.Not.Null);
+    }
+
+    [Test]
     public void Configuration()
     {
         var configuration = AssemblyConfigurationAttribute.Configuration;

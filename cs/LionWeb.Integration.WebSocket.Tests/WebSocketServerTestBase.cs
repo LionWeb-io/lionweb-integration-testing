@@ -30,6 +30,7 @@ namespace LionWeb.Integration.WebSocket.Tests;
 
 [TestFixture(ClientProcesses.CSharp)]
 [TestFixture(ClientProcesses.Ts)]
+[TestFixture(ClientProcesses.Jvm)]
 public abstract class WebSocketServerTestBase : WebSocketTestBase
 {
     private readonly ClientProcesses[] _clientProcesses;
