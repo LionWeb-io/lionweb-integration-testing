@@ -27,7 +27,7 @@ public abstract class WebSocketTestBase
     public const string IpAddress = "localhost";
     public const RepositoryId RepositoryId = "myRepo";
     protected int Port => NextPort;
-    private static int NextPort = 40000;
+    private static int NextPort = 50000;
     protected static ExternalProcessRunner _externalProcessRunner;
 
     protected readonly LionWebVersions _lionWebVersion;

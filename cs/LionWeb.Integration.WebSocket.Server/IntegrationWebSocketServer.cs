@@ -39,7 +39,7 @@ public class IntegrationWebSocketServer
 
         var port = args.Length > 0
             ? int.Parse(args[0])
-            : 40000;
+            : 50000;
 
         LionWebVersions lionWebVersion = LionWebVersions.v2023_1;
         List<Language> languages =
