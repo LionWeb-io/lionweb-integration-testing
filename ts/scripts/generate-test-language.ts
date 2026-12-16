@@ -19,11 +19,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 
-import { DataType, Enumeration, LanguageFactory, Link, LionWebVersions, serializeLanguages } from "@lionweb/core"
-import type { LionWebJsonChunk } from "@lionweb/json"
+import { DataType, Enumeration, LanguageFactory, Link, LionWebVersions, serializeLanguagesFor } from "@lionweb/core"
 import type { StringsMapper } from "@lionweb/ts-utils"
 import { writeJsonAsFileSync } from "@lionweb/node-utils"
-import { generatePlantUmlForLanguage, languageAsText } from "@lionweb/utilities"
+import { generatePlantUmlForLanguage, languageAsText, migratedToLionWebVersion } from "@lionweb/utilities"
 import { writeFileSync } from "node:fs"
 
 
@@ -124,43 +123,11 @@ writeFileSync(`${languagesPath}/testLanguage.txt`, languageAsText(testLanguage))
 writeFileSync(`${languagesPath}/testLanguage.puml`, generatePlantUmlForLanguage(testLanguage))
 
 
-// serialize in 2023.1 format (and persist):
-const serializedTestLanguage = serializeLanguages(testLanguage)
+// serialize in 2023.1, 2024.1, and 2026.1 format (including migration where necessary):
+const serializedTestLanguage = serializeLanguagesFor({ languages: [testLanguage], lionWebVersion: LionWebVersions.v2023_1 })
 writeJsonAsFileWith2SpacesSync(`${languagesPath}/testLanguage.2023.1.json`, serializedTestLanguage)
-
-// function to set all "version" fields in the given serialization chunk to the specified version:
-const setVersion = (chunkJson: LionWebJsonChunk, version: string) => {
-    chunkJson.serializationFormatVersion = version
-    chunkJson.languages.forEach((usedLanguage) => { usedLanguage.version = version })
-    chunkJson.nodes.forEach((node) => {
-        node.classifier.version = version
-        node.properties.forEach(({ property }) => { property.version = version })
-        node.containments.forEach(({ containment }) => { containment.version = version })
-        node.references.forEach(({ reference }) => { reference.version = version })
-    })
-}
-
-
-// modify version for 2024.1 version, modify reference objects to comply with the specification, and persist:
-setVersion(serializedTestLanguage, "2024.1")
-const oldPrefix = "LionCore-builtins-"
-serializedTestLanguage.nodes.forEach(({ references }) => {
-    references.forEach(({ targets }) => {
-        targets.forEach((target) => {
-            if (target.reference !== null && target.reference.startsWith(oldPrefix)) {
-                target.resolveInfo = `LionWeb.LionCore_builtins.${target.reference.substring(oldPrefix.length)}`
-                target.reference = null
-            }
-        })
-    })
-})
-writeJsonAsFileWith2SpacesSync(`${languagesPath}/testLanguage.2024.1.json`, serializedTestLanguage)
-
-
-// modify version for 2026.1 version, and persist:
-setVersion(serializedTestLanguage, "2026.1")
-// Note: reference objects were already modified to comply with the specification in the previous step.
-writeJsonAsFileWith2SpacesSync(`${languagesPath}/testLanguage.2026.1.json`, serializedTestLanguage)
+writeJsonAsFileWith2SpacesSync(`${languagesPath}/testLanguage.2024.1.json`, migratedToLionWebVersion(serializedTestLanguage, LionWebVersions.v2024_1))
+writeJsonAsFileWith2SpacesSync(`${languagesPath}/testLanguage.2026.1.json`, migratedToLionWebVersion(serializedTestLanguage, LionWebVersions.v2026_1))
 
 
 console.log(`Generated artifacts for test language.`)

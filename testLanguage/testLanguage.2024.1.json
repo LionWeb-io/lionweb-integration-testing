@@ -465,8 +465,8 @@
           },
           "targets": [
             {
-              "resolveInfo": "LionWeb.LionCore_builtins.Boolean",
-              "reference": null
+              "reference": null,
+              "resolveInfo": "LionWeb.LionCore_builtins.Boolean"
             }
           ]
         }
@@ -517,8 +517,8 @@
           },
           "targets": [
             {
-              "resolveInfo": "LionWeb.LionCore_builtins.Integer",
-              "reference": null
+              "reference": null,
+              "resolveInfo": "LionWeb.LionCore_builtins.Integer"
             }
           ]
         }
@@ -569,8 +569,8 @@
           },
           "targets": [
             {
-              "resolveInfo": "LionWeb.LionCore_builtins.String",
-              "reference": null
+              "reference": null,
+              "resolveInfo": "LionWeb.LionCore_builtins.String"
             }
           ]
         }
@@ -673,8 +673,8 @@
           },
           "targets": [
             {
-              "resolveInfo": "LionWeb.LionCore_builtins.Boolean",
-              "reference": null
+              "reference": null,
+              "resolveInfo": "LionWeb.LionCore_builtins.Boolean"
             }
           ]
         }
@@ -725,8 +725,8 @@
           },
           "targets": [
             {
-              "resolveInfo": "LionWeb.LionCore_builtins.Integer",
-              "reference": null
+              "reference": null,
+              "resolveInfo": "LionWeb.LionCore_builtins.Integer"
             }
           ]
         }
@@ -777,8 +777,8 @@
           },
           "targets": [
             {
-              "resolveInfo": "LionWeb.LionCore_builtins.String",
-              "reference": null
+              "reference": null,
+              "resolveInfo": "LionWeb.LionCore_builtins.String"
             }
           ]
         }
@@ -916,8 +916,8 @@
           },
           "targets": [
             {
-              "resolveInfo": "LionWeb.LionCore_builtins.INamed",
-              "reference": null
+              "reference": null,
+              "resolveInfo": "LionWeb.LionCore_builtins.INamed"
             }
           ]
         }
@@ -1512,8 +1512,8 @@
           },
           "targets": [
             {
-              "resolveInfo": "LionWeb.LionCore_builtins.Node",
-              "reference": null
+              "reference": null,
+              "resolveInfo": "LionWeb.LionCore_builtins.Node"
             }
           ]
         },
@@ -1533,8 +1533,8 @@
           },
           "targets": [
             {
-              "resolveInfo": "LionWeb.LionCore_builtins.INamed",
-              "reference": null
+              "reference": null,
+              "resolveInfo": "LionWeb.LionCore_builtins.INamed"
             }
           ]
         }
@@ -1593,8 +1593,8 @@
           },
           "targets": [
             {
-              "resolveInfo": "LionWeb.LionCore_builtins.Node",
-              "reference": null
+              "reference": null,
+              "resolveInfo": "LionWeb.LionCore_builtins.Node"
             }
           ]
         }
@@ -1653,8 +1653,8 @@
           },
           "targets": [
             {
-              "resolveInfo": "LionWeb.LionCore_builtins.Node",
-              "reference": null
+              "reference": null,
+              "resolveInfo": "LionWeb.LionCore_builtins.Node"
             }
           ]
         }
@@ -1727,8 +1727,8 @@
           },
           "targets": [
             {
-              "resolveInfo": "LionWeb.LionCore_builtins.INamed",
-              "reference": null
+              "reference": null,
+              "resolveInfo": "LionWeb.LionCore_builtins.INamed"
             }
           ]
         }
@@ -1807,8 +1807,8 @@
           },
           "targets": [
             {
-              "resolveInfo": "LionWeb.LionCore_builtins.INamed",
-              "reference": null
+              "reference": null,
+              "resolveInfo": "LionWeb.LionCore_builtins.INamed"
             }
           ]
         }
